@@ -1,13 +1,100 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose-deep:    #C44569;
+  --rose:         #E8587A;
+  --rose-light:   #FF8FAB;
+  --blush:        #FDEEF4;
+  --blush-dark:   #F5D6E4;
+  --lavender:     #EAD6F5;
+  --champagne:    #F5E6D3;
+  --gold:         #C9A84C;
+  --gold-light:   #F0D07A;
+  --cream:        #FFF9FB;
+  --charcoal:     #2D1B2E;
+  --muted:        #8B6B7A;
+  --border:       #EECEDE;
+  --shadow-rose:  rgba(200, 80, 130, 0.15);
+  --shadow-deep:  rgba(50, 0, 30, 0.10);
+  --grad-hero:    linear-gradient(135deg, #FDEEF4 0%, #F5D6E4 40%, #EAD6F5 100%);
+  --grad-rose:    linear-gradient(135deg, #E8587A, #C44569);
+  --grad-gold:    linear-gradient(135deg, #F0D07A, #C9A84C);
+  --grad-soft:    linear-gradient(135deg, #FF8FAB, #E8587A);
+  --font-brand:   'Dancing Script', cursive;
+  --font-head:    'Playfair Display', serif;
+  --font-body:    'Poppins', sans-serif;
+  --radius:       14px;
+  --radius-sm:    8px;
+  --radius-pill:  50px;
+  --transition:   all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; font-family: var(--font-body); }
+img { display: block; max-width: 100%; }
+
+.btn-primary {
+  background: var(--grad-rose);
+  color: #fff;
+  padding: 13px 32px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  box-shadow: 0 4px 18px var(--shadow-rose);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200,80,130,0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--rose);
+  padding: 12px 30px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 2px solid var(--rose);
+  transition: var(--transition);
+}
+.btn-outline:hover {
+  background: var(--rose);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-brand);
+  font-size: 1.1rem;
+  color: var(--rose);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  color: var(--charcoal);
+  line-height: 1.25;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 520px;
+  line-height: 1.75;
 }
